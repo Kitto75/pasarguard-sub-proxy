@@ -70,8 +70,9 @@ if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'])) {
 $response = curl_exec($ch);
 
 if ($response === false) {
+    curl_close($ch);
     http_response_code(502);
-    exit(curl_error($ch));
+    exit("Bad Gateway.");
 }
 
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
